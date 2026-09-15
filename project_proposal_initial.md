@@ -24,11 +24,11 @@ Data Sourcing:
 
 Methodology for Retrieving data 
 
-- For deciding the size of the dataset a requires consultation with professor. Acuna.
-- manual downloading of the data if it is permitted (most of them are publicly available sources and I have verified them).
-- web scraping/ crawling where ever it is possible and permitted by the source.(some of them provide API keys to access their data some of them I have verified but others needs checking if those sources are not sufficient).
-- among the patents specifically find the citations of publications and identify those publications.
--store the data in local storage or cloud storage based on further instructions.
+- To decide the size of the dataset, I require consultation with professor. Acuna.
+- Manual downloading of the data if it is permitted (most of them are publicly available sources and I have verified them).
+- Web scraping/ crawling where ever it is possible and permitted by the source.(some of them provide API keys to access their data some of them I have verified but others needs checking if those sources are not sufficient).
+- Among the patents specifically find the citations of publications and identify those publications.
+-Store the data in local storage or cloud storage based on further instructions.
 
 
 The final dataset will use a subset of selected STEM conferences and publication years, chosen based on data availability and after consultation with the professor to align the scope of this project to one semester.
