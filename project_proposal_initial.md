@@ -17,7 +17,7 @@ The the types of questions which I would be asking are but not limited to
 
 Intellectual Merit: 
 
-- We might find new field specific relationships among patents locations, intitutions and publications.This project has scientific discover potential in terms of discovering new emerging trends, patterns across research and patents in the recent years. We can discover the research fields which have higher chances of realworld patents.We can get knowledge about relationships between scientific publications, institutions, locations and patents.
+- We might find new field specific relationships among patents locations, intitutions and publications.This project has scientific discovery potential in terms of discovering new emerging trends, patterns across research and patents in the recent years. We can discover the research fields which have higher chances of realworld patents.We can get knowledge about relationships between fields, scientific publications, institutions, locations and patents.
 
 
 Data Sourcing: 
@@ -31,7 +31,7 @@ Methodology for Retrieving data
 -Store the data in local storage or cloud storage based on further instructions.
 
 
-The final dataset will use a subset of selected STEM conferences and publication years, chosen based on data availability and after consultation with the professor to align the scope of this project to one semester.
+The final dataset will use a subset of selected STEM conferences,USPTO and publication years , chosen based on data availability and after consultation with the professor to align the scope of this project to one semester.
 
 The sources I found are 
 
@@ -57,12 +57,12 @@ Research Publications
 
 Background Knowledge: 
 
-1)The History and Future of Scientific Publishing(https://doi.org/10.1093/oso/9780190936600.003.0002)
+1) The History and Future of Scientific Publishing(https://doi.org/10.1093/oso/9780190936600.003.0002)
 
-2)Protecting your inventions: the patent system(10.1038/nrd1200)
+2) Protecting your inventions: the patent system(10.1038/nrd1200)
 
 
-3)Patents and Innovation: Evidence from Economic History (10.1257/jep.27.1.23)
+3) Patents and Innovation: Evidence from Economic History (10.1257/jep.27.1.23)
 
 
 Related Work: 
