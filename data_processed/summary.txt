@@ -1,0 +1,150 @@
+USPTO PATENT DATASET: SUMMARY STATISTICS
+Patents with at least one NPL citation: 275,486
+Population: USPTO patents with NPL citations in the processed dataset.
+
+QUANTITATIVE FEATURES
+Feature                               Min          Max       Median    Available      Missing
+citation_count                       1.00      3773.00         3.00      275,486            0
+inventor_count                       1.00        65.00         3.00      275,486            0
+patent_citation_count                0.00     10193.00        17.00      275,486            0
+npl_citation_percentage              0.03       100.00        16.67      275,486            0
+
+QUALITATIVE FEATURE: FIRST-LISTED INVENTOR COUNTRY
+Number of categories (including not_provided): 133
+Most frequent: US (105,994 patents each)
+Least frequent: AO, BF, BH, BO, CM, CW, GH, JE, KG, MD, MK, MN, NE, NP, PS, SD, SH, SL, SN, UG, VE, XK (1 patents each)
+
+ALL COUNTRY FREQUENCIES
+AD: 2
+AE: 201
+AG: 5
+AL: 3
+AM: 10
+AO: 1
+AR: 87
+AT: 1,168
+AU: 1,915
+BA: 2
+BB: 3
+BD: 8
+BE: 1,248
+BF: 1
+BG: 49
+BH: 1
+BM: 2
+BO: 1
+BR: 523
+BS: 13
+BY: 9
+CA: 5,613
+CH: 3,008
+CL: 50
+CM: 1
+CN: 41,144
+CO: 22
+CR: 41
+CU: 3
+CW: 1
+CY: 56
+CZ: 273
+DE: 14,158
+DK: 1,257
+DO: 4
+DZ: 4
+EE: 34
+EG: 38
+ES: 1,045
+FI: 1,235
+FJ: 2
+FR: 6,544
+GB: 6,951
+GD: 4
+GE: 6
+GH: 1
+GI: 3
+GR: 143
+GT: 4
+HK: 391
+HR: 47
+HU: 151
+ID: 11
+IE: 763
+IL: 3,515
+IN: 5,621
+IQ: 3
+IR: 6
+IS: 41
+IT: 3,174
+JE: 1
+JM: 2
+JO: 4
+JP: 31,681
+KE: 10
+KG: 1
+KP: 2
+KR: 20,674
+KW: 20
+KY: 6
+KZ: 3
+LB: 6
+LI: 15
+LK: 13
+LT: 49
+LU: 72
+LV: 25
+MA: 8
+MC: 9
+MD: 1
+MK: 1
+MN: 1
+MO: 2
+MT: 29
+MU: 2
+MX: 240
+MY: 139
+NA: 8
+NE: 1
+NL: 2,136
+NO: 574
+NP: 1
+NZ: 354
+OM: 4
+PA: 3
+PE: 5
+PH: 36
+PK: 13
+PL: 443
+PS: 1
+PT: 156
+PY: 2
+QA: 43
+RE: 2
+RO: 130
+RS: 27
+RU: 294
+SA: 1,039
+SC: 2
+SD: 1
+SE: 3,105
+SG: 1,097
+SH: 1
+SI: 66
+SK: 54
+SL: 1
+SM: 4
+SN: 1
+TH: 69
+TN: 4
+TR: 252
+TW: 5,637
+UA: 70
+UG: 1
+US: 105,994
+UY: 9
+UZ: 2
+VE: 1
+VG: 2
+VN: 92
+XK: 1
+ZA: 92
+not_provided: 20

@@ -1,0 +1,17 @@
+PEARSON CORRELATION MATRIX
+Missing numeric values are excluded pair by pair.
+N/A means insufficient variation or available data.
+
+Feature                                   citation_count              inventor_count       patent_citation_count     npl_citation_percentage
+citation_count                                   1.00000                     0.06187                     0.53510                     0.21811
+inventor_count                                   0.06187                     1.00000                     0.06161                     0.08782
+patent_citation_count                            0.53510                     0.06161                     1.00000                    -0.08791
+npl_citation_percentage                          0.21811                     0.08782                    -0.08791                     1.00000
+
+RECORDS USED FOR EACH PAIR
+citation_count vs inventor_count: 275,486
+citation_count vs patent_citation_count: 275,486
+citation_count vs npl_citation_percentage: 275,486
+inventor_count vs patent_citation_count: 275,486
+inventor_count vs npl_citation_percentage: 275,486
+patent_citation_count vs npl_citation_percentage: 275,486
