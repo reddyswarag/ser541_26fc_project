@@ -1,0 +1,6 @@
+Dataset,Method,MAE,RMSE
+Patent testing data,baseline_model,9.41838352545999,39.9527839701923
+Patent testing data,main_model,6662202326.486663,16601424031.735
+Patent testing data,alternative1_linear_regression,12.431074577529012,41.35095609188605
+Patent testing data,alternative2_lasso_regression,9.293594508497067,38.86429616738418
+Patent testing data,alternative3_ridge_regression,11.847389922524009,38.917723021255476
