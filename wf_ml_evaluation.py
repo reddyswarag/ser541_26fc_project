@@ -1,25 +1,29 @@
-
 import csv
 import json
 import pickle
 import random
 from pathlib import Path
+
 import numpy as np
 from scipy.sparse import hstack
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
+
 import wf_ml_prediction
 import wf_ml_training
 
 csv.field_size_limit(100_000_000)
 
-def calculate_MAE(actual_values, predicted_values):
-    MAE = mean_absolute_error(actual_values, predicted_values)
-    return MAE
 
-def calculate_RMSE(actual_values, predicted_values):
-    RMSE = root_mean_squared_error(actual_values, predicted_values)
-    return RMSE
+def calculate_mae(actual_values, predicted_values):
+    mae = mean_absolute_error(actual_values, predicted_values)
+    return mae
+
+
+def calculate_rmse(actual_values, predicted_values):
+    rmse = root_mean_squared_error(actual_values, predicted_values)
+    return rmse
+
 
 def main():
     project_path = Path(__file__).resolve().parent
@@ -31,7 +35,7 @@ def main():
     models_folder.mkdir(exist_ok=True)
     evaluation_folder.mkdir(exist_ok=True)
 
-    with open(data_folder / "extracted_patent_data.csv", encoding="utf-8", newline="") as file:
+    with (data_folder / "extracted_patent_data.csv").open(encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
         data = list(reader)
     valid_data = []
@@ -73,7 +77,7 @@ def main():
     for index, country in enumerate(countries):
         country_numbers[country] = index
 
-    with open(models_folder / "country_numbers.csv", "w", encoding="utf-8", newline="") as file:
+    with (models_folder / "country_numbers.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["country", "number"])
         for country, number in country_numbers.items():
@@ -97,26 +101,33 @@ def main():
     testing_data["input"] = input_data[split_index:]
     training_data["npl_citations_data_target"] = npl_citations_data_target[:split_index]
     testing_data["npl_citations_data_target"] = npl_citations_data_target[split_index:]
-    with open(processed_folder / "training_data.pkl", "wb") as file:
+    with (processed_folder / "training_data.pkl").open("wb") as file:
         pickle.dump(training_data, file)
 
-    with open(processed_folder / "testing_data.pkl", "wb") as file:
+    with (processed_folder / "testing_data.pkl").open("wb") as file:
         pickle.dump(testing_data, file)
 
     wf_ml_training.main()
-    model_names = ["baseline_model", "main_model", "alternative1_linear_regression", "alternative2_lasso_regression", "alternative3_ridge_regression"]
+    model_names = [
+        "baseline_model",
+        "main_model",
+        "alternative1_linear_regression",
+        "alternative2_lasso_regression",
+        "alternative3_ridge_regression",
+    ]
     evaluation_results = []
     for model_name in model_names:
         predicted_values = wf_ml_prediction.prediction(model_name)
-        MAE = calculate_MAE(testing_data["npl_citations_data_target"], predicted_values)
-        RMSE = calculate_RMSE(testing_data["npl_citations_data_target"], predicted_values)
-        evaluation_results.append([model_name, MAE, RMSE])
+        mae = calculate_mae(testing_data["npl_citations_data_target"], predicted_values)
+        rmse = calculate_rmse(testing_data["npl_citations_data_target"], predicted_values)
+        evaluation_results.append([model_name, mae, rmse])
 
-    with open(evaluation_folder / "summary.txt", "w", encoding="utf-8", newline="") as file:
+    with (evaluation_folder / "summary.txt").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["Dataset", "Method", "MAE", "RMSE"])
         for result in evaluation_results:
             writer.writerow(["Patent testing data", result[0], result[1], result[2]])
+
 
 if __name__ == "__main__":
     main()

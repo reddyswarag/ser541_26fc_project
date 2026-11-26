@@ -1,7 +1,9 @@
-
 import pickle
 from pathlib import Path
+
 import numpy as np
+
+
 def baseline_prediction(model, input_data):
     total_columns = input_data.shape[1]
     patent_citation_column = total_columns - 2
@@ -13,32 +15,37 @@ def baseline_prediction(model, input_data):
         predicted_values.append(prediction)
     return predicted_values
 
+
 def main_model_prediction(model, input_data):
     predicted_values = model.predict(input_data)
     return predicted_values
+
 
 def alternative1_linear_regression_prediction(model, input_data):
     predicted_values = model.predict(input_data)
     return predicted_values
 
+
 def alternative2_lasso_regression_prediction(model, input_data):
     predicted_values = model.predict(input_data)
     return predicted_values
+
 
 def alternative3_ridge_regression_prediction(model, input_data):
     predicted_values = model.predict(input_data)
     return predicted_values
 
+
 def prediction(model_name):
     project_path = Path(__file__).resolve().parent
     processed_folder = project_path / "data_processed"
     models_folder = project_path / "models"
-    with open(processed_folder / "testing_data.pkl", "rb") as file:
+    with (processed_folder / "testing_data.pkl").open("rb") as file:
         testing_data = pickle.load(file)
     if model_name == "baseline_model":
         model = np.load(models_folder / "baseline_model.npy")
     else:
-        with open(models_folder / (model_name + ".pkl"), "rb") as file:
+        with (models_folder / (model_name + ".pkl")).open("rb") as file:
             model = pickle.load(file)
 
     input_data = testing_data["input"]

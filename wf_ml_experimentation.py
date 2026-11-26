@@ -1,6 +1,4 @@
-
 import csv
-import json
 import pickle
 import random
 from pathlib import Path
@@ -10,8 +8,10 @@ from scipy.sparse import hstack
 from sklearn.feature_extraction.text import CountVectorizer
 
 
-def predict_npl(model, title_vectorizer, country_numbers, patent_name, patent_place, patent_citation_count, inventor_count):
-    
+def predict_npl(
+    model, title_vectorizer, country_numbers, patent_name, patent_place, patent_citation_count, inventor_count
+):
+
     title_data = title_vectorizer.transform([patent_name])
     numerical_data = np.array([[country_numbers[patent_place], patent_citation_count, inventor_count]])
     input_data = hstack((title_data, numerical_data)).tocsr()
@@ -19,29 +19,30 @@ def predict_npl(model, title_vectorizer, country_numbers, patent_name, patent_pl
     return predicted_value
 
 
-def average_non_us_prediction(model, title_vectorizer, country_numbers, patent_name, patent_citation_count, inventor_count):
-    
+def average_non_us_prediction(
+    model, title_vectorizer, country_numbers, patent_name, patent_citation_count, inventor_count
+):
+
     predictions = []
     for country in country_numbers:
         if country == "US":
             continue
-        predicted_value = predict_npl(model, title_vectorizer, country_numbers, patent_name, country, patent_citation_count, inventor_count)
+        predicted_value = predict_npl(
+            model, title_vectorizer, country_numbers, patent_name, country, patent_citation_count, inventor_count
+        )
         predictions.append(predicted_value)
     return np.mean(predictions)
 
 
 def main():
 
-    #  retrieving the data 
+    #  retrieving the data
 
     project_path = Path(__file__).resolve().parent
     processed_folder = project_path / "data_processed"
     models_folder = project_path / "models"
-    feature_A = "patent_citation_count"
-    feature_B = "patent_name"
-    feature_C = "patent_place"
     csv.field_size_limit(100_000_000)
-    with open(processed_folder / "extracted_patent_data.csv", encoding="utf-8", newline="") as file:
+    with (processed_folder / "extracted_patent_data.csv").open(encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
         data = list(reader)
     valid_data = []
@@ -54,11 +55,10 @@ def main():
     random.seed(42)
     random.shuffle(valid_data)
     split_index = int(len(valid_data) * 0.8)
-    with open(processed_folder / "testing_data.pkl", "rb") as file:
+    with (processed_folder / "testing_data.pkl").open("rb") as file:
         testing_data = pickle.load(file)
-    with open(models_folder / "alternative2_lasso_regression.pkl", "rb") as file:
+    with (models_folder / "alternative2_lasso_regression.pkl").open("rb") as file:
         model = pickle.load(file)
-
 
     #  Selected top 2 records from the test dataset to display the output of predictions
     selected_indices = [0, 1]
@@ -81,7 +81,7 @@ def main():
     title_vectorizer = CountVectorizer(binary=True)
     title_vectorizer.fit(patent_names)
     words = title_vectorizer.get_feature_names_out()
-    with open(models_folder / "patent_title_words.csv", "w", encoding="utf-8", newline="") as file:
+    with (models_folder / "patent_title_words.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["column_index", "word"])
         for index, word in enumerate(words):
@@ -90,14 +90,14 @@ def main():
     print("Alphabetic patent title words saved to models/patent_title_words.csv")
 
     # creating country numbers assigned for reference and later experimentation
-    with open(models_folder / "country_numbers.csv", encoding="utf-8", newline="") as file:
+    with (models_folder / "country_numbers.csv").open(encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
         country_numbers = {}
         for row in reader:
             country_numbers[row["country"]] = int(row["number"])
 
     # selecting the words according to the fields for engineering the sample inputs
-    
+
     original_record = valid_data[split_index]
     patent_name = original_record["patent_name"]
     patent_place = original_record["patent_place"]
@@ -106,7 +106,7 @@ def main():
     title_categories = {
         "Research": "semiconductor transistor silicon wafer artificial intelligence neural learning language model llm",
         "Mechanical": "mechanical gear shaft bearing",
-        "Appearance": "ornamental decorative texture"
+        "Appearance": "ornamental decorative texture",
     }
 
     print("\nSelected Binary Word Features:")
@@ -130,7 +130,9 @@ def main():
     print("Patent Country:", patent_place)
     print("Inventor Count:", inventor_count)
     for citation_count in citation_values:
-        predicted_value = predict_npl(model, title_vectorizer, country_numbers, patent_name, patent_place, citation_count, inventor_count)
+        predicted_value = predict_npl(
+            model, title_vectorizer, country_numbers, patent_name, patent_place, citation_count, inventor_count
+        )
         print("Patent Citations:", citation_count, "Predicted NPL:", predicted_value)
 
     print("\nH2: Patent Name")
@@ -138,14 +140,20 @@ def main():
     print("Patent Citation Count:", fixed_citation_count)
     print("Patent Country:", fixed_country)
     for category, title in title_categories.items():
-        predicted_value = predict_npl(model, title_vectorizer, country_numbers, title, fixed_country, fixed_citation_count, inventor_count)
+        predicted_value = predict_npl(
+            model, title_vectorizer, country_numbers, title, fixed_country, fixed_citation_count, inventor_count
+        )
         print("Category:", category, "Title:", title, "Predicted NPL:", predicted_value)
 
     print("\nH3: Patent Place")
 
     research_title = title_categories["Research"]
-    us_prediction = predict_npl(model, title_vectorizer, country_numbers, research_title, "US", fixed_citation_count, inventor_count)
-    non_us_prediction = average_non_us_prediction(model, title_vectorizer, country_numbers, research_title, fixed_citation_count, inventor_count)
+    us_prediction = predict_npl(
+        model, title_vectorizer, country_numbers, research_title, "US", fixed_citation_count, inventor_count
+    )
+    non_us_prediction = average_non_us_prediction(
+        model, title_vectorizer, country_numbers, research_title, fixed_citation_count, inventor_count
+    )
     print("US Predicted NPL:", us_prediction)
     print("Non-US Average Predicted NPL:", non_us_prediction)
 
@@ -155,23 +163,33 @@ def main():
         print("\nCategory:", category)
 
         for citation_count in citation_values:
-            predicted_value = predict_npl(model, title_vectorizer, country_numbers, title, fixed_country, citation_count, inventor_count)
+            predicted_value = predict_npl(
+                model, title_vectorizer, country_numbers, title, fixed_country, citation_count, inventor_count
+            )
             print("Patent Citations:", citation_count, "Predicted NPL:", predicted_value)
 
     print("\nH5: Patent Citation Count and Patent Place")
 
     for citation_count in citation_values:
-        us_prediction = predict_npl(model, title_vectorizer, country_numbers, research_title, "US", citation_count, inventor_count)
+        us_prediction = predict_npl(
+            model, title_vectorizer, country_numbers, research_title, "US", citation_count, inventor_count
+        )
 
-        non_us_prediction = average_non_us_prediction(model, title_vectorizer, country_numbers, research_title, citation_count, inventor_count)
+        non_us_prediction = average_non_us_prediction(
+            model, title_vectorizer, country_numbers, research_title, citation_count, inventor_count
+        )
 
         print("Patent Citations:", citation_count, "US:", us_prediction, "Non-US Average:", non_us_prediction)
 
     print("\nH6: Patent Name and Patent Place")
 
     for category, title in title_categories.items():
-        us_prediction = predict_npl(model, title_vectorizer, country_numbers, title, "US", fixed_citation_count, inventor_count)
-        non_us_prediction = average_non_us_prediction(model, title_vectorizer, country_numbers, title, fixed_citation_count, inventor_count)
+        us_prediction = predict_npl(
+            model, title_vectorizer, country_numbers, title, "US", fixed_citation_count, inventor_count
+        )
+        non_us_prediction = average_non_us_prediction(
+            model, title_vectorizer, country_numbers, title, fixed_citation_count, inventor_count
+        )
         print("Category:", category, "US:", us_prediction, "Non-US Average:", non_us_prediction)
 
 
