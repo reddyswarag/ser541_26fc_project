@@ -539,19 +539,19 @@ This transformation is done to collect only the required information for the ana
 
 
 ## Visualizations
-### Visual 1
+### Visual 1: citation_count_vs_inventor_count
 **Analysis:** This graph shows the relationship between the number of inventors and NPL citations. The correlation is 0.06187, which indicates a very weak positive relationship. This means having more inventors does not necessarily mean having more NPL citations.
-### Visual 2
+### Visual 2: citation_count_vs_patent_citation_count
 **Analysis:** This graph shows the relationship between NPL citations and patent citations. The correlation is 0.53510, which indicates a moderate positive relationship. This is the highest correlation found in the analysis and shows that patents with more NPL citations also tend to reference more existing patents.
-### Visual 3
+### Visual 3: citation_count_vs_npl_citation_percentage
 **Analysis:** This graph shows the relationship between NPL citation count and NPL citation percentage. The correlation is 0.21811, which indicates a weak positive relationship. This means having more NPL citations does not always result in a higher NPL percentage because it also depends on the number of patent citations.
-### Visual 4
+### Visual 4: inventor_count_vs_patent_citation_count
 **Analysis:** This graph shows the relationship between the number of inventors and patent citations. The correlation is 0.06161, which indicates a very weak positive relationship. This shows that the number of inventors has very little linear relationship with the number of patents being referenced.
-### Visual 5
+### Visual 5: inventor_count_vs_npl_citation_percentage
 **Analysis:** This graph shows the relationship between inventor count and NPL citation percentage. The correlation is 0.08782, which indicates a very weak positive relationship. This means the number of inventors does not have a strong linear relationship with the percentage of NPL citations.
-### Visual 6
+### Visual 6: patent_citation_count_vs_npl_citation_percentage
 **Analysis:** This graph shows the relationship between patent citation count and NPL citation percentage. The correlation is -0.08791, which indicates a very weak negative relationship. This means patents with more patent citations tend to have a slightly lower NPL citation percentage, but the relationship is very weak.
-### Visual 7
+### Visual 7: inventor_country_distribution
 **Analysis:**This graph shows the number of patents based on the country of the first-listed inventor. The United States has the highest number of patents with 105,994, followed by China with 41,144 and Japan with 31,681. This shows that the distribution of patents is not equal across different countries in the selected dataset.
 
 
